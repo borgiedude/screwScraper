@@ -2,11 +2,14 @@ from __future__ import annotations
 
 import argparse
 import logging
+import sys
 from pathlib import Path
 
 from .exceptions import BotChallengeError, ScroozScraperError
 from .logging_utils import configure_logging
 from .pipeline import run_all, run_discover, run_export, run_parse, run_scrape
+
+COMMAND_NAMES = {"discover-categories", "scrape", "parse", "export", "all"}
 
 
 def _shared_parser() -> argparse.ArgumentParser:
@@ -42,11 +45,16 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def normalize_argv(argv: list[str] | None = None) -> list[str]:
+    args = list(sys.argv[1:] if argv is None else argv)
+    if not args or args[0] not in COMMAND_NAMES:
+        return ["all", *args]
+    return args
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
-    args = parser.parse_args(argv)
-    if args.command is None:
-        args = parser.parse_args(["all", *(argv or [])])
+    args = parser.parse_args(normalize_argv(argv))
 
     configure_logging(args.log_level)
     logger = logging.getLogger(__name__)

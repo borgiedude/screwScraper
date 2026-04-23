@@ -15,7 +15,8 @@ Scrapes screw products from the Scrooz screws section, normalizes common buyer-f
 - `src/scrooz_screws/scraper.py`: paginates listing pages, extracts product rows, and optionally enriches from detail pages.
 - `src/scrooz_screws/parsing.py`: regex/rule-based normalization for dimensions, pack sizes, price, materials, finishes, and related attributes.
 - `src/scrooz_screws/exporter.py`: writes CSV and XLSX with frozen headers, autofilter, and basic formatting.
-- `src/scrooz_screws/cli.py`: CLI entry point for `discover-categories`, `scrape`, `parse`, `export`, and `all`.
+- `src/scrooz_screws/__main__.py`: package entry point so `python3 -m scrooz_screws` runs the app directly.
+- `src/scrooz_screws/cli.py`: CLI command parser for `discover-categories`, `scrape`, `parse`, `export`, and `all`.
 
 ## Install
 Use Python 3.12.
@@ -39,18 +40,18 @@ playwright install chromium
 Default full pipeline:
 
 ```bash
-python3 -m scrooz_screws.cli all
+python3 -m scrooz_screws
 ```
 
 Useful variants:
 
 ```bash
-python3 -m scrooz_screws.cli discover-categories
-python3 -m scrooz_screws.cli scrape
-python3 -m scrooz_screws.cli parse
-python3 -m scrooz_screws.cli export
-python3 -m scrooz_screws.cli all --no-detail-pages
-python3 -m scrooz_screws.cli all --fetch-mode playwright
+python3 -m scrooz_screws discover-categories
+python3 -m scrooz_screws scrape
+python3 -m scrooz_screws parse
+python3 -m scrooz_screws export
+python3 -m scrooz_screws --no-detail-pages
+python3 -m scrooz_screws --fetch-mode playwright
 ```
 
 Default outputs:
@@ -64,7 +65,7 @@ Default outputs:
 - The scraper reuses a single session, applies retry/backoff, and waits between requests.
 - HTML can be cached locally under `.cache/scrooz_screws/`.
 - `scrape` is resumable in a practical sense: it appends new raw rows and skips already-seen `(product_url, source_category, source_subcategory)` combinations.
-- `all` is the intended happy path.
+- Running `python3 -m scrooz_screws` with no subcommand automatically uses the `all` pipeline.
 
 ## Output Schema
 Raw/source columns:

@@ -15,8 +15,9 @@
 
 ## Expected Commands
 - Install: `python3 -m pip install -e .[dev]`
-- Default run: `python3 -m scrooz_screws.cli all`
+- Default run: `python3 -m scrooz_screws`
 - Tests: `python3 -m pytest`
+
 
 ## Output Conventions
 - Intermediate files live in `outputs/`.
@@ -27,4 +28,3 @@
 - Detect and surface Cloudflare challenge pages clearly.
 - Use conservative parsing. Leave normalized fields blank when uncertain.
 - Do not introduce heavy architecture or distributed crawling features.
-
