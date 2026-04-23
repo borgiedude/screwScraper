@@ -15,9 +15,5 @@ __pycache__/
 dist/
 build/
 *.egg-info/
-outputs/*.csv
-outputs/*.xlsx
-outputs/*.json
-outputs/*.jsonl
-outputs/*.html
+outputs/**
 !outputs/.gitkeep
